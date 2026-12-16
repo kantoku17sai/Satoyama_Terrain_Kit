@@ -2,16 +2,22 @@
 
 > **Early release (textures and documentation only).** The Unity code, tree prefabs and demo scene are being prepared and will be added in a later update. The sections below describe the finished kit.
 
+![A stream, a small bridge and a cedar plantation in the satoyama demo](Docs/images/hero_stream_bridge.jpg)
+
+| | |
+|---|---|
+| ![Meadow with a country trail](Docs/images/meadow_trail.jpg) | ![Trail through mixed woodland](Docs/images/trail_forest.jpg) |
+
+*Screenshots of the demo scene (Unity 6, URP). Everything shown is made from this kit's own textures and original models.*
+
 [日本語版はこちら → README.ja.md](README.ja.md)
 
-A free Unity (URP) kit for building a Japanese **satoyama** landscape. It contains two 100 m × 100 m terrains (a fictional satoyama inspired by the Kanto region of Japan, plus a flat meadow that joins its south edge), a set of terrain layers, undergrowth sprites, tree prefabs, stone-wall textures, small props, and a ready-made demo scene.
+A free Unity (URP) kit for building a Japanese **satoyama** landscape: two 100 m × 100 m terrains (a fictional satoyama inspired by the Kanto region of Japan, plus a flat meadow joined to its south edge), terrain-layer textures, undergrowth sprites, tree prefabs, stone-wall textures, small props and a demo scene.
 
-**What is a satoyama?** The word (里山) refers to the landscape zone between mountain foothills and farmland, where villagers have traditionally managed a mosaic of woodland, fields, streams and ponds. See the [Wikipedia article on Satoyama](https://en.wikipedia.org/wiki/Satoyama) for background. The kit depicts it as the quiet outskirts of a small country town: coppiced broadleaf woods, cedar plantations, a small stream, a narrow country road and a stone retaining wall. The terrain is fictional and does not depict a real place.
+**Satoyama (里山)** is the landscape between mountain foothills and farmland, where woods, fields and streams have long been managed together by villagers ([Wikipedia](https://en.wikipedia.org/wiki/Satoyama)). The kit shows the quiet edge of a small country town: coppice woods, a cedar plantation, a stream, a narrow road and a stone wall. The terrain is fictional and does not depict a real place.
 
 - **No third-party assets.** Code is original; textures were generated with **Nano Banana** (Google Gemini image generation) and post-processed by us. See [AI-generated content](#ai-generated-content).
 - **License:** code under MIT; textures free to use in games (commercial use allowed), but not to be redistributed or sold on their own. See [License](#license).
-
-> Status: preparing for release. Screenshots and the package URL will be added at publication.
 
 ## Requirements
 - Unity 6 (developed on 6000.3)
@@ -25,6 +31,8 @@ https://github.com/<user>/<repository>.git
 ```
 
 ## What is included
+*This table describes the finished kit. In the early release only the textures under `Textures/` are included; the rest (heightmaps, other undergrowth sprites, tree prefabs, code, demo scene) will be added later.*
+
 | Content | Count |
 |---|---|
 | Terrain heightmaps (satoyama 100 × 100 m, and a meadow 100 × 100 m to its south), 513 × 513, 16-bit PNG | 2 |
