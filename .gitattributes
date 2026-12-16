@@ -2,3 +2,5 @@
 *.jpg filter=lfs diff=lfs merge=lfs -text
 *.tga filter=lfs diff=lfs merge=lfs -text
 *.psd filter=lfs diff=lfs merge=lfs -text
+# README 用の小さい画像は LFS にしない（GitHub の web から追加できるように）
+Docs/images/** -filter -diff -merge -text
