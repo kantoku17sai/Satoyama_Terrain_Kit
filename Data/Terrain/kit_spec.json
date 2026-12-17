@@ -1,0 +1,80 @@
+{
+  "name": "Satoyama Terrain Kit demo terrain",
+  "description": "Fictional satoyama inspired by the Kanto region of Japan. Two 100 m x 100 m terrains: satoyama (north) and meadow (south), joined along the satoyama south edge. Authored in Unity 6 (URP).",
+  "units": "meters",
+  "coordinate_system": {
+    "x": "east", "z": "north", "y": "up",
+    "origin": "south-west corner of the SATOYAMA terrain is (x=0, z=0). The meadow terrain occupies z = -100..0 (its north edge touches z=0). Both span x = 0..100.",
+    "handedness_note": "Unity is left-handed (x east, y up, z north). When importing into a right-handed engine, mirror one horizontal axis or rotate as needed and verify with the top-down map in Docs/images."
+  },
+  "images_orientation": "All PNG maps in this folder have row 0 = NORTH edge and column 0 = WEST edge (top of the picture is north). Flip vertically if your engine expects row 0 = south.",
+  "terrains": [
+    {
+      "id": "satoyama",
+      "footprint_m": {"x": [0, 100], "z": [0, 100]},
+      "heightmap": {"file": "Satoyama_height_513_16bit.png", "size": [513, 513], "format": "16-bit grayscale PNG", "elevation_m": "absolute_m = 98.484 + (value / 65535) * 26.903", "relative_range_m": 26.903, "base_m": 98.484},
+      "splatmaps": [
+        {"file": "Satoyama_splat_layers0-3.png", "size": [512, 512], "channels": {"R": 0, "G": 1, "B": 2, "A": 3}},
+        {"file": "Satoyama_splat_layers4-7.png", "size": [512, 512], "channels": {"R": 4, "G": 5, "B": 6, "A": 7}}
+      ],
+      "splat_note": "Weights per pixel sum to about 255 across the 8 layers (normalized). Values already include the walking trails and the gravel shoulders; do not add them again.",
+      "layers": [
+        {"index": 0, "name": "road", "albedo": "Textures/Ground/Road_OldAsphalt_albedo.png", "normal": "Textures/Ground/Road_OldAsphalt_normal.png", "tile_size_m": 10},
+        {"index": 1, "name": "shoulder", "albedo": "Textures/Ground/Verge_GravelGrass_albedo.png", "normal": "Textures/Ground/Verge_GravelGrass_normal.png", "tile_size_m": 4},
+        {"index": 2, "name": "stream_bed", "albedo": "Textures/Ground/Stream_Pebbles_albedo.png", "normal": "Textures/Ground/Stream_Pebbles_normal.png", "tile_size_m": 2.5},
+        {"index": 3, "name": "stream_mud", "albedo": "Textures/Ground/Stream_MudLeaves_albedo.png", "normal": "Textures/Ground/Stream_MudLeaves_normal.png", "tile_size_m": 4},
+        {"index": 4, "name": "trail", "albedo": "Textures/Ground/Path_ForestTrail_albedo.png", "normal": "Textures/Ground/Path_ForestTrail_normal.png", "tile_size_m": 3},
+        {"index": 5, "name": "meadow_grass", "albedo": "Textures/GroundSummer/Grass_Noshiba_albedo.png", "normal": "Textures/GroundSummer/Grass_Noshiba_normal.png", "tile_size_m": 5},
+        {"index": 6, "name": "cedar_litter", "albedo": "(added in a later release) Floor_SugiLitter_albedo.png", "tile_size_m": 3, "note": "brown needle litter under the cedar plantation"},
+        {"index": 7, "name": "oak_litter", "albedo": "(added in a later release) Floor_OakLitter_albedo.png", "tile_size_m": 3, "note": "reddish-brown oak leaf litter under the coppice woodland"}
+      ]
+    },
+    {
+      "id": "meadow",
+      "footprint_m": {"x": [0, 100], "z": [-100, 0]},
+      "heightmap": {"file": "Meadow_height_513_16bit.png", "size": [513, 513], "format": "16-bit grayscale PNG", "elevation_m": "absolute_m = 96.702 + (value / 65535) * 9.887", "relative_range_m": 9.887, "base_m": 96.702},
+      "splatmaps": [
+        {"file": "Meadow_splat_layers0-3.png", "size": [512, 512], "channels": {"R": 0, "G": 1, "B": 2, "A": 3}},
+        {"file": "Meadow_splat_layers4-5.png", "size": [512, 512], "channels": {"R": 4, "G": 5}}
+      ],
+      "layers": [
+        {"index": 0, "name": "meadow_grass", "albedo": "Textures/GroundSummer/Grass_Noshiba_albedo.png", "tile_size_m": 5},
+        {"index": 1, "name": "shoulder", "albedo": "Textures/Ground/Verge_GravelGrass_albedo.png", "tile_size_m": 4},
+        {"index": 2, "name": "stream_mud", "albedo": "Textures/Ground/Stream_MudLeaves_albedo.png", "tile_size_m": 4},
+        {"index": 3, "name": "stream_bed", "albedo": "Textures/Ground/Stream_Pebbles_albedo.png", "tile_size_m": 2.5},
+        {"index": 4, "name": "mossy_soil", "albedo": "(approximate: blend of stream_mud 45% and meadow_grass 55%)", "tile_size_m": 2},
+        {"index": 5, "name": "trail", "albedo": "Textures/Ground/Path_ForestTrail_albedo.png", "tile_size_m": 3}
+      ]
+    }
+  ],
+  "elevation_seam": "The south edge of the satoyama heightmap and the north edge of the meadow heightmap have the same absolute elevation, so the two terrains join without a gap.",
+  "water": {"description": "A small stream runs north to south along about x = 57 m. Water surface is drawn where the stream-bed layer weight is high (>= about 0.75 in the satoyama terrain). There is a 1.3 m waterfall at about z = 23 m, just north of the bridge, and a culvert-like channel under the bridge. Flow direction: toward smaller z (south).", "textures": "Textures/Water/Ripple_*_normal.png and _height16.png"},
+  "bridge": {"center_m": [56.5, 17.7], "deck_length_x_m": 15, "deck_width_z_m": 6, "note": "Small bridge crossing the stream; the road is along x on both sides."},
+  "retaining_wall": {"description": "About 1 m high dry-stone wall (texture Textures/Walls/Wall_Mixed_*) along the north side of the road, with a flat terrace on top where the stone props stand. Height-parallax of 0.03 is used on the wall material (optional).", "z_range_m": [16.5, 23.5], "x_range_m": [0, 100]},
+  "pylons": [{"x_m": 13.0, "z_m": 82.0}, {"x_m": 28.8, "z_m": -81.2, "note": "66 kV square lattice pylons (not in the kit textures); wires sag about 2.5% of the span"}],
+  "placements_file": "placements.csv",
+  "placements_note": "name = prefab name in the Unity project (tree species and variant 1-4); x_m, z_m = position; ground_y_m_absolute = ground elevation there. 449 rows: trees, fallen logs, props and bridge parts. Pick any equivalent model of the same species and scale to a natural height; only the species and position are significant.",
+  "trees": {"summary": {"Sugi (Japanese cedar)": "dense plantation in the north-east; slender, 20-28 m", "Konara/Shide/Kashi (oak, hornbeam, evergreen oak)": "coppice woodland in the north-west; 11-20 m", "Kawayanagi/Akame/Shidare (willows)": "along the stream in the meadow", "Others": "single trees in the meadow: Keyaki, Someiyoshino, Ichou, Kurumi, Enoki, Kuromatsu"}},
+  "undergrowth_plants": [
+    {"index": 0, "name": "Susuki", "texture": "Textures/Plants/Plant_Sunny_Susuki_Summer.png", "base_width_m": 1.0, "base_height_m": 1.8},
+    {"index": 1, "name": "Todashiba", "texture": "Textures/Plants/Plant_Sunny_Todashiba_Summer.png", "base_width_m": 0.6, "base_height_m": 1.0},
+    {"index": 2, "name": "Itadori", "texture": "Textures/Plants/Plant_Sunny_Itadori_Summer.png", "base_width_m": 1.6, "base_height_m": 2.6},
+    {"index": 3, "name": "Azumanezasa", "texture": "(later release)", "base_width_m": 0.8, "base_height_m": 1.2},
+    {"index": 4, "name": "Benishida", "texture": "(later release)", "base_width_m": 0.5, "base_height_m": 0.9},
+    {"index": 5, "name": "Aoki", "texture": "(later release)", "base_width_m": 1.0, "base_height_m": 1.6},
+    {"index": 6, "name": "Kaya", "texture": "Textures/Plants/Plant_Kaya_A_Summer.png", "base_width_m": 0.8, "base_height_m": 1.3},
+    {"index": 7, "name": "Kansuge", "texture": "Textures/StreamPlants/Plant_Kansuge_A.png", "base_width_m": 0.5, "base_height_m": 0.6},
+    {"index": 8, "name": "Yatsude", "texture": "Textures/StreamPlants/Plant_Yatsude_A.png", "base_width_m": 1.2, "base_height_m": 1.3},
+    {"index": 9, "name": "Hisakaki", "texture": "Textures/StreamPlants/Plant_Hisakaki_A.png", "base_width_m": 1.0, "base_height_m": 1.2},
+    {"index": 10, "name": "Nokongiku", "texture": "Textures/Plants/Plant_Sunny_Nokongiku_Summer.png", "base_width_m": 0.35, "base_height_m": 0.3}
+  ],
+  "undergrowth_rendering": "Each plant is a camera-facing or crossed-quad cutout sprite (alpha clip 0.45), random scale per instance between 0.9x and 3.0x base width in the satoyama terrain (0.55x-3.4x in the meadow), height varies separately, slight colour variation (healthy 0.95 grey, dry 0.78/0.76/0.66). Soft round dark blobs on the ground under each plant fake the grass shadow.",
+  "undergrowth_rules": [
+    "No undergrowth on the road, the gravel shoulder, the walking trails (trail weight > 0.12) or in the stream bed.",
+    "Shade plants (Benishida fern, Aoki, Yatsude, Hisakaki) grow under tree canopies and in the forest; Azumanezasa (dwarf bamboo) grows at forest edges.",
+    "Kansuge (sedge) and Benishida grow close to the stream.",
+    "Open sunny meadow: Susuki, Kaya, Todashiba, Nokongiku; Itadori in small patches (few on the north side, a little more near the north/south border).",
+    "Over a 22 m zone at the north/south border the plant mix blends smoothly."
+  ],
+  "textures_license": "Free to use in games, commercial use allowed; redistributing or selling the textures on their own is not allowed. Credit welcome."
+}
