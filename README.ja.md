@@ -19,19 +19,28 @@ Unity（URP）用の無料素材キットです。**日本の関東地方の里�
 - 他社・他人のアセットは含みません。コードは自作、絵は **Nano Banana**（Google Gemini の画像生成）で生成し、継ぎ目なし化や法線マップの作成などを加工しています。→ [AI 生成物について](#ai-生成物について)
 - ライセンス：コード MIT／絵はゲームでの利用は自由（商用可）、絵だけの再配布・販売は不可。→ [ライセンス](#ライセンス)
 
+## デモ地形の図
+![デモ地形を上から見た図：地面の層・小川・橋・擁壁・木](Docs/images/terrain_topdown_ja.jpg)
+
+デモシーンの実データから描いた図です。地面の塗り、高さ（等高線は 2.5 m ごと）、小川、小橋と滝、石積みの擁壁、鉄塔、置いてある木を示しています。
+
+**他のエンジン（Unreal・Godot・Blender など）で再現したい方へ**：高さ・地面の塗り・木の位置を `Data/Terrain/` に素のデータで入れています。[Docs/PORTING_FOR_AI.ja.md](Docs/PORTING_FOR_AI.ja.md)（英語の詳細版 [PORTING_FOR_AI.md](Docs/PORTING_FOR_AI.md)）と `Data/Terrain/kit_spec.json` をご覧ください（他の AI にそのまま渡せるように書いています）。
+
 ## 必要な環境
 - Unity 6（6000.3 で作成）
 - Universal Render Pipeline（URP 17）
 
-## 入れ方（UPM）［公開後］
+## 入れ方（UPM）［まだ使えません］
+*パッケージ本体（`package.json`・コード）はまだ入っていないため、現時点ではこの方法では入りません。今は絵とデータをこのリポジトリからダウンロードしてください。*
+
 Package Manager → 「Add package from git URL」に、リポジトリの URL を入れます。
 
 ```
-https://github.com/<ユーザー名>/<リポジトリ名>.git
+https://github.com/kantoku17sai/Satoyama_Terrain_Kit.git
 ```
 
 ## 入っているもの
-*この表は完成後のキットの内容です。先行公開では `Textures/` の絵だけを入れ、残り（高さデータ・ほかの下草・木のプレハブ・コード・デモシーン）は後日追加します。*
+*この表は完成後のキットの内容です。先行公開では `Textures/` の絵だけを入れ、デモ地形のデータは `Data/Terrain/` にあります。残り（ほかの下草・木のプレハブ・コード・デモシーン）は後日追加します。*
 
 | 内容 | 数 |
 |---|---|

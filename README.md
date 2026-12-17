@@ -19,19 +19,28 @@ A free Unity (URP) kit for building a Japanese **satoyama** landscape: two 100 m
 - **No third-party assets.** Code is original; textures were generated with **Nano Banana** (Google Gemini image generation) and post-processed by us. See [AI-generated content](#ai-generated-content).
 - **License:** code under MIT; textures free to use in games (commercial use allowed), but not to be redistributed or sold on their own. See [License](#license).
 
+## Map of the demo terrain
+![Top-down map of the demo terrain: ground layers, stream, bridge, wall, trees](Docs/images/terrain_topdown_en.jpg)
+
+The map is drawn from the demo scene data: ground-layer paint, heights (contours every 2.5 m), the stream, the small bridge and waterfall, the stone retaining wall, pylons and the placed trees.
+
+**Reproducing it in another engine (Unreal, Godot, Blender…)**: heightmaps, ground-layer weight maps and tree positions are included as plain data in `Data/Terrain/`. See [Docs/PORTING_FOR_AI.md](Docs/PORTING_FOR_AI.md) and `Data/Terrain/kit_spec.json` (written so that another AI assistant can follow it).
+
 ## Requirements
 - Unity 6 (developed on 6000.3)
 - Universal Render Pipeline (URP 17)
 
-## Installation (Unity Package Manager) — after release
+## Installation (Unity Package Manager) — not yet available
+*The package files (`package.json`, code) are not in the repository yet, so this does not work yet. For now, download the textures and data from this repository.*
+
 In **Window → Package Manager → + → Add package from git URL**, enter the repository URL:
 
 ```
-https://github.com/<user>/<repository>.git
+https://github.com/kantoku17sai/Satoyama_Terrain_Kit.git
 ```
 
 ## What is included
-*This table describes the finished kit. In the early release only the textures under `Textures/` are included; the rest (heightmaps, other undergrowth sprites, tree prefabs, code, demo scene) will be added later.*
+*This table describes the finished kit. In the early release only the textures under `Textures/` are included; the demo terrain data is in `Data/Terrain/`; the rest (other undergrowth sprites, tree prefabs, code, demo scene) will be added later.*
 
 | Content | Count |
 |---|---|
