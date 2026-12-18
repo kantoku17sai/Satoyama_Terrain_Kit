@@ -10,6 +10,8 @@
 
 *Screenshots of the demo scene (Unity 6, URP). Everything shown is made from this kit's own textures and original models.*
 
+**▶ [Try the demo in your browser (WebGL)](https://kantoku17sai.github.io/Satoyama_Terrain_Kit_Demo/)** — walk around the demo terrain with WASD + mouse, or by touch on a phone (left half of the screen to walk, right half to look). The first load downloads about 65 MB. [Demo repository](https://github.com/kantoku17sai/Satoyama_Terrain_Kit_Demo)
+
 [日本語版はこちら → README.ja.md](README.ja.md)
 
 A free Unity (URP) kit for building a Japanese **satoyama** landscape: two 100 m × 100 m terrains (a fictional satoyama inspired by the Kanto region of Japan, plus a flat meadow joined to its south edge), terrain-layer textures, undergrowth sprites, tree prefabs, stone-wall textures, small props and a demo scene.

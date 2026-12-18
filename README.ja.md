@@ -10,6 +10,8 @@
 
 *デモシーンのスクリーンショット（Unity 6、URP）。写っているものはすべて、このキットの絵と自作モデルです。*
 
+**▶ [ブラウザでデモを歩く（WebGL）](https://kantoku17sai.github.io/Satoyama_Terrain_Kit_Demo/)** — キーボード（WASD＋マウス）か、スマホのタッチ（画面の左半分で歩く・右半分で見回す）で歩けます。初回は約 65MB を読み込みます。[デモのリポジトリ](https://github.com/kantoku17sai/Satoyama_Terrain_Kit_Demo)
+
 日本語版です。English: [README.md](README.md)
 
 Unity（URP）用の無料素材キットです。**日本の関東地方の里山をイメージした架空の地形**（100m 四方 2 枚。北が里山、南に続く草地）に、地面の絵・下草・木・石積みの壁・小径を組み合わせたデモシーンが付きます。実在の場所の地形ではありません。
